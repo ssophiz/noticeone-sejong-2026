@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102326">
+  <title>알림장 한 장 | 복잡한 공지를 내 일정으로</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="알림장 한 장 홈"><span class="brand-mark">한</span><span>알림장 한 장</span></a>
+    <a class="top-link" href="#how">사용 방법 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">공지를 읽는 시간은 줄이고, 놓치는 일정은 없애고</p>
+        <h1>긴 공지문을<br><em>한 장의 일정</em>으로.</h1>
+        <p class="hero-description">학교·동아리·지역 행사 안내를 붙여 넣으세요. 날짜와 시간을 찾아 일정 카드로 정리하고, 확인한 내용만 달력 파일로 저장합니다.</p>
+        <div class="hero-badges"><span>🔒 입력 내용은 이 브라우저에서 처리</span><span>📅 달력 파일 다운로드</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="paper paper-back"><span>알려드립니다</span><i></i><i></i><i></i><i></i></div>
+        <div class="paper paper-front"><span class="paper-kicker">이번 주에 챙길 일</span><strong>접수 마감</strong><span class="paper-date">12월 11일 <b>23:59</b></span><span class="paper-divider"></span><strong>시상식</strong><span class="paper-date">12월 22일 <b>17:00</b></span></div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="workspace-title">
+      <div class="section-heading"><div><p class="eyebrow">STEP 01</p><h2 id="workspace-title">공지 붙여 넣기</h2></div><span class="section-note">입력한 문장은 서버로 전송되지 않습니다.</span></div>
+      <div class="input-panel">
+        <label class="sr-only" for="notice">공지문</label>
+        <textarea id="notice" rows="9" maxlength="10000" placeholder="예) 참가 신청은 2026년 12월 11일(금) 23:59까지입니다.&#10;시상식은 12월 22일(화) 오후 5시에 열립니다."></textarea>
+        <div class="input-actions"><button type="button" class="button ghost" id="example">공식 공지 예시 불러오기</button><div class="action-right"><span id="char-count">0 / 10,000자</span><button type="button" class="button primary" id="analyze">일정 정리하기 <span aria-hidden="true">↗</span></button></div></div>
+      </div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="results hidden" id="results" aria-labelledby="results-title">
+      <div class="section-heading"><div><p class="eyebrow">STEP 02</p><h2 id="results-title">찾은 일정 <span id="result-count">0</span></h2></div><button type="button" class="button outline" id="download-all">확인한 일정 모두 저장 <span aria-hidden="true">↓</span></button></div>
+      <div class="notice-box"><strong>저장하기 전에 확인해 주세요.</strong><p>날짜 추출은 자동으로 이루어지며 잘못 읽을 수 있습니다. 각 카드의 원문을 확인하고 제목·날짜·시간을 고친 뒤 달력에 넣으세요. 연도를 추정한 일정은 별도로 표시합니다.</p></div>
+      <div id="cards" class="cards"></div>
+      <div class="empty hidden" id="empty"><span aria-hidden="true">◌</span><h3>날짜를 찾지 못했어요.</h3><p>“2026년 12월 11일”, “12/11”, “12월 11일”처럼 날짜가 있는 공지문을 넣어 주세요. 결과가 부정확하면 원문에서 날짜를 확인해 주세요.</p></div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title"><div class="section-heading"><div><p class="eyebrow">HOW IT WORKS</p><h2 id="how-title">세 번이면 끝나요</h2></div></div><div class="steps"><article><span>01</span><h3>붙여 넣기</h3><p>학교 알림장, 행사 공지, 동네 안내문에서 텍스트를 복사해 넣습니다.</p></article><article><span>02</span><h3>검토·수정</h3><p>추출된 날짜의 원문을 보고 카드의 내용을 직접 고칩니다.</p></article><article><span>03</span><h3>달력에 저장</h3><p>.ics 파일을 내려받아 Google·Apple·Outlook 달력에 가져옵니다.</p></article></div></section>
+  </main>
+
+  <footer><div><strong>알림장 한 장</strong><p>복잡한 공지 속 중요한 날짜를 놓치지 않도록.</p></div><p class="footnote">생성형 AI는 서비스 기획·문구·코드 작성에 활용했습니다. 실행 중 날짜 추출은 브라우저의 규칙 기반 처리이며 외부 AI 모델 호출은 없습니다. 자동 추출 결과는 반드시 원문과 대조해 주세요.</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
